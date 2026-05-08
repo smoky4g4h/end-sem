@@ -1,0 +1,19 @@
+import { useEffect } from 'react'
+import { useThemeStore } from '../store'
+
+export function useTheme() {
+  const { theme, toggleTheme, setTheme } = useThemeStore()
+
+  useEffect(() => {
+    const root = document.documentElement
+    if (theme === 'dark') {
+      root.classList.add('dark')
+      root.classList.remove('light')
+    } else {
+      root.classList.add('light')
+      root.classList.remove('dark')
+    }
+  }, [theme])
+
+  return { theme, toggleTheme, setTheme, isDark: theme === 'dark' }
+}
